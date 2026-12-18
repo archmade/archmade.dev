@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Adeniran Ahmad (ARCHMADE DEV) — Frontend Developer building modern, responsive, and user-friendly websites." />
+  <title>Adeniran Ahmad — Frontend Developer | ARCHMADE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- TOP SCROLL PROGRESS BAR -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <div class="site-frame">
+    <!-- HEADER -->
+    <header class="navbar" id="top">
+      <div class="nav-inner">
+        <a href="#top" class="brand-logo" aria-label="ARCHMADE Home">
+          <span class="brand-icon">AM</span>
+          <span class="brand-text">ARCHMADE</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about" class="nav-link">About</a>
+          <a href="#projects" class="nav-link">Work</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-circle"
+            id="themeToggle"
+            aria-label="Switch to dark mode"
+            title="Toggle Dark / Light Mode"
+          >
+            🌙
+          </button>
+
+          <button type="button" class="hire-btn" data-open-contact>Hire Me</button>
+
+          <button
+            type="button"
+            class="icon-circle mobile-menu-btn"
+            id="mobileMenuBtn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+          >
+            ☰
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#about">About</a>
+        <a href="#projects">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button type="button" class="btn btn-dark full mobile-hire-btn" data-open-contact>
+          Hire Me
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION WITH LIVE BLUEPRINT + 3D HANGING ID CARD -->
+      <section class="hero" id="hero">
+        <div class="blueprint-layer" aria-hidden="true">
+          <span class="bp-coord bp-tl">0,0</span>
+          <span class="bp-coord bp-tr" id="bpWidthCoord">W,0</span>
+          <span class="bp-coord bp-bl" id="bpHeightCoord">0,H</span>
+          <span class="bp-coord bp-br" id="bpCursorCoord">X:0 Y:0</span>
+
+          <div class="bp-ruler">
+            <span class="bp-line"></span>
+            <span class="bp-label" id="bpRulerLabel">400 px</span>
+            <span class="bp-line"></span>
+          </div>
+
+          <div class="guide-x" id="guideX"></div>
+          <div class="guide-y" id="guideY"></div>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-left reveal">
+            <h1 class="hero-name">Hey, I'm Adeniran Ahmad.</h1>
+            <p class="hero-role">Frontend Developer</p>
+            <p class="hero-tagline">
+              Building modern, responsive, and user-friendly websites through clean code.
+              University student by day, dedicated frontend creator by night.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="Adeniran_Ahmad_Frontend_Developer_CV.pdf"
+                download="Adeniran_Ahmad_Frontend_Developer_CV.pdf"
+                class="btn btn-dark"
+                id="downloadCvLink"
+              >
+                <i data-lucide="download" width="15" height="15"></i>
+                <span>Download CV</span>
+              </a>
+
+              <button type="button" class="btn btn-outline" id="openCvBtn">
+                <i data-lucide="file-text" width="15" height="15"></i>
+                <span>Preview CV</span>
+              </button>
+
+              <button type="button" class="btn btn-outline" data-open-contact>
+                <span>Get in touch</span>
+              </button>
+            </div>
+
+            <div class="status-meta">
+              <div class="status-row">
+                <span class="status-dot"></span>
+                <span>Available for hiring &amp; freelance work</span>
+              </div>
+              <span class="meta-divider">·</span>
+              <span class="location-tag">FUT Minna, Nigeria</span>
+            </div>
+          </div>
+
+          <!-- 3D HANGING INTERACTIVE ID CARD -->
+          <div class="hero-right reveal">
+            <div class="id-stage" id="idStage">
+              <div class="lanyard-mount" aria-hidden="true"></div>
+              <div class="lanyard-strap" id="lanyardStrap" aria-hidden="true">
+                <span>ARCHMADE · DEV · ARCHMADE · DEV</span>
+              </div>
+
+              <div
+                class="id-card-rig"
+                id="idCardRig"
+                role="button"
+                tabindex="0"
+                aria-label="Interactive 3D Developer ID Card. Drag to move up and down, click to turn around."
+              >
+                <div class="lanyard-clip" aria-hidden="true">
+                  <span class="clip-ring"></span>
+                  <span class="clip-clasp"></span>
+                </div>
+
+                <div class="id-card-3d" id="idCard3d">
+                  <!-- FRONT SIDE -->
+                  <div class="id-face id-front">
+                    <div class="id-punch" aria-hidden="true"></div>
+                    <div class="id-glare" id="idGlare" aria-hidden="true"></div>
+
+                    <div class="id-top-bar">
+                      <span class="id-brand">
+                        <span class="id-brand-mark">AM</span>
+                        ARCHMADE
+                      </span>
+                      <span class="id-serial">ID · 026</span>
+                    </div>
+
+                    <div class="id-photo-wrap">
+                      <img src="im.png" alt="Adeniran Ahmad" draggable="false" />
+                      <span class="id-live-pill">
+                        <i class="status-dot"></i> OPEN
+                      </span>
+                    </div>
+
+                    <div class="id-identity">
+                      <h3>Adeniran Ahmad</h3>
+                      <p>Frontend Developer</p>
+                    </div>
+
+                    <div class="id-meta-grid">
+                      <div>
+                        <span class="id-label">CAMPUS</span>
+                        <span class="id-val">FUT Minna</span>
+                      </div>
+                      <div>
+                        <span class="id-label">STACK</span>
+                        <span class="id-val">HTML · CSS · JS</span>
+                      </div>
+                    </div>
+
+                    <div class="id-front-foot">
+                      <span class="mono-sm">ARCHMADE.DEV</span>
+                      <span class="id-flip-hint">Click to flip ↻</span>
+                    </div>
+                  </div>
+
+                  <!-- BACK SIDE -->
+                  <div class="id-face id-back">
+                    <div class="id-punch" aria-hidden="true"></div>
+                    <div class="id-mag-strip" aria-hidden="true"></div>
+
+                    <div class="id-back-content">
+                      <span class="id-label">DEVELOPER CREDENTIALS</span>
+                      <h4>ARCHMADE DEV</h4>
+                      <p class="id-back-bio">
+                        Building modern, responsive, and user-friendly web interfaces.
+                      </p>
+
+                      <div class="id-back-info">
+                        <div>
+                          <span class="id-label">EMAIL</span>
+                          <span class="id-val">ahmadadeniran78@gmail.com</span>
+                        </div>
+                        <div>
+                          <span class="id-label">PHONE / WHATSAPP</span>
+                          <span class="id-val">070 764 72796</span>
+                        </div>
+                      </div>
+
+                      <div class="id-barcode" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                      </div>
+                      <span class="id-barcode-num">AM-2026-FUTM-NG</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Controls Underneath -->
+              <div class="id-controls">
+                <button type="button" class="id-ctrl-btn" id="idFlipBtn">
+                  <span>↻ Flip</span>
+                </button>
+                <button type="button" class="id-ctrl-btn" id="idSpinBtn">
+                  <span>⟳ 360° Spin</span>
+                </button>
+                <span class="id-drag-note">Drag ↑↓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EXPLORE THE WORK STRIP -->
+        <div class="explore-block reveal">
+          <div class="explore-top">
+            <div class="explore-label">
+              <span>Explore the work</span>
+              <i data-lucide="arrow-down" width="14" height="14"></i>
+            </div>
+            <a href="#projects" class="explore-all">View all projects →</a>
+          </div>
+
+          <div class="mini-grid">
+            <button type="button" class="mini-card" data-project="portfolio">
+              <div class="mini-screen">
+                <div class="ms-nav"><span></span><span></span></div>
+                <div class="ms-hero-bar"></div>
+                <div class="ms-hero-sub"></div>
+                <div class="ms-cols"><div></div><div></div></div>
+              </div>
+              <span class="mini-title">Personal Portfolio</span>
+            </button>
+
+            <button type="button" class="mini-card" data-project="landing">
+              <div class="mini-screen">
+                <div class="ms-hero-bar"></div>
+                <div class="ms-hero-sub"></div>
+                <div class="ms-cols"><div></div><div></div></div>
+              </div>
+              <span class="mini-title">Responsive Landing Page</span>
+            </button>
+
+            <button type="button" class="mini-card" data-project="todo">
+              <div class="mini-screen">
+                <div class="ms-pill-row"><span></span><span></span></div>
+                <div class="ms-task active"></div>
+                <div class="ms-task"></div>
+                <div class="ms-task"></div>
+              </div>
+              <span class="mini-title">JavaScript To-Do List</span>
+            </button>
+
+            <button type="button" class="mini-card" data-project="ui-kit">
+              <div class="mini-screen">
+                <div class="ms-prog"><span></span></div>
+                <div class="ms-opt chosen"></div>
+                <div class="ms-opt"></div>
+                <div class="ms-opt"></div>
+              </div>
+              <span class="mini-title">ARCHMADE UI Kit</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABOUT SECTION -->
+      <section class="section about-section" id="about">
+        <div class="section-inner narrow reveal">
+          <h2 class="section-kicker">About</h2>
+
+          <p class="about-lead">
+            Motivated entry-level Frontend Developer focused on creating clear web interfaces,
+            responsive layouts, and positive user experiences across phones, tablets, and desktops.
+          </p>
+
+          <p class="about-text">
+            I'm Adeniran Ahmad (ARCHMADE DEV), a self-directed frontend developer and undergraduate
+            at the Federal University of Technology, Minna (FUT Minna) studying Logistics and
+            Transport Technology. Through independent learning and daily frontend practice, I build
+            web pages with semantic HTML5, modern CSS3, and JavaScript while developing strong
+            debugging and problem-solving habits.
+          </p>
+
+          <p class="about-text">
+            My career objective is to grow as a Frontend Developer, sharpen my technical abilities
+            in responsive web design, Git &amp; GitHub workflows, and modern frameworks, gain
+            practical experience, and contribute positively to an innovative team.
+          </p>
+
+          <div class="signature-row">
+            <div class="signature">Adeniran Ahmad</div>
+            <span class="mono-sm muted-txt">ARCHMADE DEV · FUT Minna</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECH MARQUEE 1 -->
+      <div class="marquee-wrap" aria-label="Frontend skills ticker">
+        <div class="marquee-track">
+          <div class="marquee-list">
+            <span class="tech-pill"><i class="dot orange"></i>HTML5</span>
+            <span class="tech-pill"><i class="dot blue"></i>CSS3</span>
+            <span class="tech-pill"><i class="dot yellow"></i>JavaScript</span>
+            <span class="tech-pill"><i class="dot emerald"></i>Responsive Web Design</span>
+            <span class="tech-pill"><i class="dot cyan"></i>CSS Grid &amp; Flexbox</span>
+            <span class="tech-pill"><i class="dot slate"></i>Git &amp; GitHub</span>
+            <span class="tech-pill"><i class="dot violet"></i>Website Development</span>
+            <span class="tech-pill"><i class="dot sky"></i>React.js (Learning)</span>
+            <span class="tech-pill"><i class="dot rose"></i>UI Architecture</span>
+          </div>
+          <div class="marquee-list" aria-hidden="true">
+            <span class="tech-pill"><i class="dot orange"></i>HTML5</span>
+            <span class="tech-pill"><i class="dot blue"></i>CSS3</span>
+            <span class="tech-pill"><i class="dot yellow"></i>JavaScript</span>
+            <span class="tech-pill"><i class="dot emerald"></i>Responsive Web Design</span>
+            <span class="tech-pill"><i class="dot cyan"></i>CSS Grid &amp; Flexbox</span>
+            <span class="tech-pill"><i class="dot slate"></i>Git &amp; GitHub</span>
+            <span class="tech-pill"><i class="dot violet"></i>Website Development</span>
+            <span class="tech-pill"><i class="dot sky"></i>React.js (Learning)</span>
+            <span class="tech-pill"><i class="dot rose"></i>UI Architecture</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECTS SECTION WITH INTERACTIVE FILTERS -->
+      <section class="section projects-section" id="projects">
+        <div class="section-inner">
+          <div class="projects-header reveal">
+            <h2 class="quote-heading">“Here's what I have been up to…”</h2>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+              <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+              <button type="button" class="filter-btn" data-filter="layout" role="tab" aria-selected="false">HTML &amp; CSS</button>
+              <button type="button" class="filter-btn" data-filter="js" role="tab" aria-selected="false">JavaScript</button>
+            </div>
+          </div>
+
+          <div class="projects-grid" id="projectsGrid">
+            <!-- Card 1 -->
+            <article class="project-card reveal" data-category="layout">
+              <div class="project-thumb">
+                <div class="ui-mock">
+                  <div class="ui-bar"><span></span><span></span><span></span></div>
+                  <div class="ui-body">
+                    <div class="ui-badge"></div>
+                    <div class="ui-title-bar"></div>
+                    <div class="ui-sub-bar"></div>
+                    <div class="ui-cards-2">
+                      <div class="ui-box"></div>
+                      <div class="ui-box"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <h3>Personal Portfolio Website</h3>
+                <p>
+                  A practice project presenting personal information, frontend skills, and sample
+                  work with clean page structure, theme tokens, and responsive layout.
+                </p>
+                <div class="project-tags">
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                  <span>JavaScript</span>
+                  <span class="tag-more">+1</span>
+                </div>
+                <button type="button" class="case-btn" data-project="portfolio">
+                  <span>Read case study</span>
+                  <i data-lucide="arrow-up-right" width="15" height="15"></i>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="project-card reveal" data-category="layout">
+              <div class="project-thumb">
+                <div class="ui-mock">
+                  <div class="ui-bar"><span></span><span></span><span></span></div>
+                  <div class="ui-body">
+                    <div class="ui-title-bar"></div>
+                    <div class="ui-sub-bar"></div>
+                    <div class="ui-cards-3">
+                      <div class="ui-box"></div>
+                      <div class="ui-box"></div>
+                      <div class="ui-box"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <h3>Responsive Landing Page</h3>
+                <p>
+                  A practice webpage built to introduce a product, service, or organisation with
+                  clear layout, visual hierarchy, and mobile-friendly design.
+                </p>
+                <div class="project-tags">
+                  <span>HTML5</span>
+                  <span>CSS Grid</span>
+                  <span>Flexbox</span>
+                  <span class="tag-more">+1</span>
+                </div>
+                <button type="button" class="case-btn" data-project="landing">
+                  <span>Read case study</span>
+                  <i data-lucide="arrow-up-right" width="15" height="15"></i>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="project-card reveal" data-category="js">
+              <div class="project-thumb">
+                <div class="ui-mock">
+                  <div class="ui-bar"><span></span><span></span><span></span></div>
+                  <div class="ui-body">
+                    <div class="ui-filter-row">
+                      <span class="f-active"></span><span></span><span></span>
+                    </div>
+                    <div class="ui-list-row done"><span></span></div>
+                    <div class="ui-list-row"><span></span></div>
+                    <div class="ui-list-row"><span></span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <h3>To-Do List App (JavaScript)</h3>
+                <p>
+                  Interactive task-list application for adding, displaying, checking off, and
+                  managing daily tasks cleanly in the browser.
+                </p>
+                <div class="project-tags">
+                  <span>JavaScript</span>
+                  <span>DOM API</span>
+                  <span>LocalStorage</span>
+                  <span class="tag-more">+1</span>
+                </div>
+                <button type="button" class="case-btn" data-project="todo">
+                  <span>Read case study</span>
+                  <i data-lucide="arrow-up-right" width="15" height="15"></i>
+                </button>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="project-card reveal" data-category="js">
+              <div class="project-thumb">
+                <div class="ui-mock">
+                  <div class="ui-bar"><span></span><span></span><span></span></div>
+                  <div class="ui-body">
+                    <div class="ui-prog-track"><span></span></div>
+                    <div class="ui-quiz-q"></div>
+                    <div class="ui-quiz-opt selected"></div>
+                    <div class="ui-quiz-opt"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <h3>ARCHMADE Interactive UI Kit</h3>
+                <p>
+                  A collection of reusable frontend patterns including dark/light mode switches,
+                  accessible modals, smooth custom cursors, and filterable grids.
+                </p>
+                <div class="project-tags">
+                  <span>CSS Variables</span>
+                  <span>JavaScript</span>
+                  <span>Responsive UI</span>
+                  <span class="tag-more">+1</span>
+                </div>
+                <button type="button" class="case-btn" data-project="ui-kit">
+                  <span>Read case study</span>
+                  <i data-lucide="arrow-up-right" width="15" height="15"></i>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECH MARQUEE 2 (REVERSE) -->
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track reverse">
+          <div class="marquee-list">
+            <span class="tech-pill"><i class="dot orange"></i>Problem-Solving</span>
+            <span class="tech-pill"><i class="dot blue"></i>Attention to Detail</span>
+            <span class="tech-pill"><i class="dot emerald"></i>Mobile-First Layouts</span>
+            <span class="tech-pill"><i class="dot yellow"></i>Clean Semantics</span>
+            <span class="tech-pill"><i class="dot violet"></i>Team Collaboration</span>
+            <span class="tech-pill"><i class="dot teal"></i>Time Management</span>
+            <span class="tech-pill"><i class="dot sky"></i>Continuous Learning</span>
+          </div>
+          <div class="marquee-list">
+            <span class="tech-pill"><i class="dot orange"></i>Problem-Solving</span>
+            <span class="tech-pill"><i class="dot blue"></i>Attention to Detail</span>
+            <span class="tech-pill"><i class="dot emerald"></i>Mobile-First Layouts</span>
+            <span class="tech-pill"><i class="dot yellow"></i>Clean Semantics</span>
+            <span class="tech-pill"><i class="dot violet"></i>Team Collaboration</span>
+            <span class="tech-pill"><i class="dot teal"></i>Time Management</span>
+            <span class="tech-pill"><i class="dot sky"></i>Continuous Learning</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHAT I BRING TO THE TABLE -->
+      <section class="section skills-section" id="skills">
+        <div class="section-inner">
+          <h2 class="quote-heading reveal">What I bring to the table…</h2>
+
+          <div class="bento-layout">
+            <div class="bento-card bento-main reveal">
+              <div class="avatar-stack">
+                <div class="avatar-chip">
+                  <img src="im.png" alt="Adeniran Ahmad" />
+                  <span>Ahmad A.</span>
+                </div>
+                <div class="avatar-chip secondary-chip">
+                  <span class="chip-mark">AM</span>
+                  <span>ARCHMADE</span>
+                </div>
+              </div>
+
+              <p class="bento-lead">
+                Good software solves a real problem. I focus on the interface people actually
+                touch—building clear, responsive pages that work smoothly on every screen.
+              </p>
+
+              <p class="bento-copy">
+                Through self-directed frontend development, I test pages thoroughly, catch layout
+                and JavaScript bugs early, and keep improving with every project I ship.
+              </p>
+
+              <div class="bento-tabs" role="tablist">
+                <button type="button" class="bento-tab active" data-bento-tab="skillset" role="tab" aria-selected="true">
+                  Technical Skills
+                </button>
+                <button type="button" class="bento-tab" data-bento-tab="strengths" role="tab" aria-selected="false">
+                  Core Strengths
+                </button>
+              </div>
+
+              <div class="bento-panel active" id="panel-skillset">
+                <ul class="skill-rows">
+                  <li><strong>Web Core:</strong> HTML5, CSS3, JavaScript</li>
+                  <li><strong>Layout &amp; Responsive:</strong> Responsive Web Design, CSS Grid, Flexbox, Mobile-First UI</li>
+                  <li><strong>Tools &amp; Version Control:</strong> Git, GitHub, Chrome DevTools, VS Code</li>
+                  <li><strong>Website Development:</strong> Page structure, visual hierarchy, interactive DOM logic</li>
+                  <li><strong>Growing Next:</strong> React.js, Tailwind CSS, TypeScript &amp; Testing</li>
+                </ul>
+              </div>
+
+              <div class="bento-panel" id="panel-strengths">
+                <ul class="skill-rows">
+                  <li><strong>Problem-Solving:</strong> Testing pages methodically and tracking down UI &amp; JS errors.</li>
+                  <li><strong>Creativity &amp; Detail:</strong> Clean spacing, crisp typography, and polished states.</li>
+                  <li><strong>Teamwork &amp; Communication:</strong> Collaborating clearly with designers and developers.</li>
+                  <li><strong>Discipline &amp; Growth:</strong> Strong time management and genuine willingness to learn.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="bento-side">
+              <div class="bento-card reveal">
+                <div class="card-icon">
+                  <i data-lucide="graduation-cap" width="18" height="18"></i>
+                </div>
+                <h3>Continuous Learning</h3>
+                <p>
+                  Studying Logistics &amp; Transport Technology at FUT Minna while steadily
+                  advancing my JavaScript skills, responsive architecture, and React fundamentals.
+                </p>
+              </div>
+
+              <div class="bento-card dark-cta-card reveal">
+                <div class="card-icon dark-icon">
+                  <i data-lucide="layers" width="18" height="18"></i>
+                </div>
+                <h3>How can I help?</h3>
+                <p>Let's turn your vision into a clean, responsive website.</p>
+                <button type="button" class="card-cta-link" data-open-contact>
+                  <span>Hire me for a project</span>
+                  <i data-lucide="arrow-right" width="15" height="15"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CORE STACK STRIP MARQUEE -->
+      <div class="marquee-wrap subtle" aria-label="Core stack">
+        <div class="marquee-track slow">
+          <div class="marquee-list plain">
+            <span>HTML5</span><span class="slash">/</span>
+            <span>CSS3</span><span class="slash">/</span>
+            <span>JavaScript</span><span class="slash">/</span>
+            <span>Responsive Design</span><span class="slash">/</span>
+            <span>CSS Grid</span><span class="slash">/</span>
+            <span>Flexbox</span><span class="slash">/</span>
+            <span>Git</span><span class="slash">/</span>
+            <span>GitHub</span><span class="slash">/</span>
+            <span>React.js</span><span class="slash">/</span>
+          </div>
+          <div class="marquee-list plain" aria-hidden="true">
+            <span>HTML5</span><span class="slash">/</span>
+            <span>CSS3</span><span class="slash">/</span>
+            <span>JavaScript</span><span class="slash">/</span>
+            <span>Responsive Design</span><span class="slash">/</span>
+            <span>CSS Grid</span><span class="slash">/</span>
+            <span>Flexbox</span><span class="slash">/</span>
+            <span>Git</span><span class="slash">/</span>
+            <span>GitHub</span><span class="slash">/</span>
+            <span>React.js</span><span class="slash">/</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GET IN TOUCH SECTION -->
+      <section class="section contact-section" id="contact">
+        <div class="section-inner contact-inner reveal">
+          <h2 class="contact-heading">Get in touch</h2>
+          <p class="contact-sub">
+            I'm always open to entry-level roles, internships, freelance projects, or swapping
+            ideas. Send me a message, or email me if you'd like to talk about a project.
+          </p>
+
+          <div class="contact-primary-row">
+            <button type="button" class="btn btn-dark btn-lg" data-open-contact>
+              <i data-lucide="send" width="16" height="16"></i>
+              <span>Send message</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-lg" id="copyEmailBtn">
+              <i data-lucide="copy" width="16" height="16"></i>
+              <span>ahmadadeniran78@gmail.com</span>
+            </button>
+          </div>
+
+          <div class="contact-links-row">
+            <a
+              href="https://wa.me/2347076472796?text=Hi%20Ahmad%2C%20I%20saw%20your%20portfolio%20and%20would%20love%20to%20connect."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+            >
+              <i data-lucide="message-circle" width="15" height="15"></i>
+              <span>WhatsApp</span>
+            </a>
+
+            <a
+              href="https://t.me/+2347076472796"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+            >
+              <i data-lucide="navigation" width="15" height="15"></i>
+              <span>Telegram</span>
+            </a>
+
+            <button type="button" class="social-btn" id="copyPhoneBtn">
+              <i data-lucide="phone" width="15" height="15"></i>
+              <span>070 764 72796</span>
+            </button>
+
+            <a
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-btn"
+            >
+              <i data-lucide="github" width="15" height="15"></i>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <p>© MMXXVI · Adeniran Ahmad · All rights reserved</p>
+        <button type="button" class="back-top-btn" id="backTopBtn">
+          <span>Back to top</span>
+          <i data-lucide="arrow-up" width="14" height="14"></i>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CASE STUDY MODAL -->
+  <div class="modal-overlay" id="caseModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span class="modal-kicker" id="cmKicker">Case Study</span>
+        <button type="button" class="modal-close" data-close aria-label="Close">✕</button>
+      </div>
+      <h3 id="cmTitle"></h3>
+      <p class="modal-desc" id="cmSummary"></p>
+
+      <div class="modal-section">
+        <h4>Architecture &amp; UI Approach</h4>
+        <p id="cmApproach"></p>
+      </div>
+
+      <div class="modal-section">
+        <h4>Key Frontend Details</h4>
+        <ul id="cmPoints"></ul>
+      </div>
+
+      <div class="project-tags" id="cmTags"></div>
+
+      <div class="modal-actions">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" id="cmRepo" class="btn btn-outline">
+          View Code
+        </a>
+        <a href="#projects" id="cmLive" class="btn btn-dark" data-close>
+          Live Preview
+        </a>
+      </div>
+
+      <div class="modal-pager">
+        <button type="button" class="pager-btn" id="prevProjectBtn">← Previous</button>
+        <span class="mono-sm muted-txt" id="pagerCount">1 / 4</span>
+        <button type="button" class="pager-btn" id="nextProjectBtn">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV PREVIEW MODAL -->
+  <div class="modal-overlay" id="cvModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-box cv-modal-box">
+      <div class="modal-top">
+        <span class="modal-kicker">Curriculum Vitae · Preview</span>
+        <button type="button" class="modal-close" data-close aria-label="Close">✕</button>
+      </div>
+
+      <div class="cv-sheet" id="cvSheet">
+        <div class="cv-head">
+          <div>
+            <h3>ADENIRAN AHMAD</h3>
+            <p class="cv-role">FRONTEND DEVELOPER</p>
+          </div>
+          <div class="cv-contact-meta">
+            <span>Nigeria · 070 764 72796</span>
+            <span>ahmadadeniran78@gmail.com</span>
+          </div>
+        </div>
+
+        <div class="cv-block">
+          <h4>Professional Summary</h4>
+          <p>
+            Motivated entry-level Frontend Developer interested in building modern, responsive, and
+            user-friendly websites. Focused on creating clear web interfaces and positive user
+            experiences. Eager to strengthen technical skills, solve problems, collaborate with
+            others, and contribute to meaningful projects.
+          </p>
+        </div>
+
+        <div class="cv-block">
+          <h4>Technical Skills</h4>
+          <p><strong>Web:</strong> HTML5, CSS3, JavaScript</p>
+          <p><strong>Other:</strong> Responsive Web Design, Git and GitHub, Website Development</p>
+        </div>
+
+        <div class="cv-block">
+          <h4>Work Experience</h4>
+          <p><strong>Independent Learning &amp; Frontend Practice</strong> — Entry-level / self-directed development</p>
+          <ul class="cv-list">
+            <li>Practise building web pages and improving layouts with HTML and CSS.</li>
+            <li>Develop JavaScript knowledge through coding exercises and small tasks.</li>
+            <li>Learn to make web pages usable on mobile phones, tablets, and computers.</li>
+            <li>Build problem-solving habits by testing pages and correcting errors.</li>
+          </ul>
+        </div>
+
+        <div class="cv-block">
+          <h4>Projects</h4>
+          <ul class="cv-list">
+            <li><strong>Personal Portfolio Website:</strong> Page structure, styling, and responsive layout.</li>
+            <li><strong>Responsive Landing Page:</strong> Clear layout, visual hierarchy, and mobile-friendly design.</li>
+            <li><strong>To-Do List (JavaScript):</strong> Adding, displaying, and managing tasks with JavaScript.</li>
+          </ul>
+        </div>
+
+        <div class="cv-block">
+          <h4>Education</h4>
+          <p><strong>Federal University of Technology, Minna (FUT Minna)</strong> — Logistics and Transport Technology</p>
+        </div>
+
+        <div class="cv-block">
+          <h4>Core Strengths</h4>
+          <p>Problem-solving · Creativity &amp; attention to detail · Teamwork &amp; collaboration · Communication · Time management · Willingness to learn</p>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <a
+          href="Adeniran_Ahmad_Frontend_Developer_CV.pdf"
+          download="Adeniran_Ahmad_Frontend_Developer_CV.pdf"
+          class="btn btn-dark"
+        >
+          <i data-lucide="download" width="15" height="15"></i>
+          <span>Download PDF CV</span>
+        </a>
+        <button type="button" class="btn btn-outline" id="printCvBtn">
+          <i data-lucide="printer" width="15" height="15"></i>
+          <span>Print CV</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIRE ME / CONTACT MODAL -->
+  <div class="modal-overlay" id="contactModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span class="modal-kicker">Hire Me · Direct Contact</span>
+        <button type="button" class="modal-close" data-close aria-label="Close">✕</button>
+      </div>
+      <h3>Let's work together</h3>
+      <p class="modal-desc">
+        Send a message directly to <strong>ahmadadeniran78@gmail.com</strong> or start a WhatsApp
+        chat at <strong>070 764 72796</strong>.
+      </p>
+
+      <form id="messageForm" class="msg-form">
+        <label>
+          <span>Your Name</span>
+          <input type="text" id="msgName" required placeholder="Enter your name" />
+        </label>
+        <label>
+          <span>Your Email</span>
+          <input type="email" id="msgEmail" required placeholder="you@example.com" />
+        </label>
+        <label>
+          <span>Project / Role Details</span>
+          <textarea id="msgBody" rows="4" required placeholder="Tell me what you're building or hiring for..."></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-dark full">Send via Email</button>
+          <button type="button" class="btn btn-outline full" id="sendWhatsAppBtn">Send via WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
